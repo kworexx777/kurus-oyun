@@ -141,8 +141,9 @@ class UbisoftProvider(BaseProvider):
                 self.incomplete = True
                 continue
             if items is None:
-                self.incomplete = True                         # Türkiye fiyatı değil: eski fiyat silinmesin
-                continue
+                self.incomplete = True                         # Türkiye fiyatı değil (sayfa bağlanan ülkeye göre gelir): gerisi okunmaz, eski fiyat silinmez
+                log.info("ubisoft: oyun sayfaları Türkiye fiyatı göstermiyor, atlandı")
+                return
             out += [self._offer(*item, url) for item in items]
 
     def fetch(self, limit: int):
@@ -174,11 +175,11 @@ class UbisoftProvider(BaseProvider):
                 if canonical:
                     game = canonical[1]
                     items = read_game_page(markup)
+                    pages[key] = game
+                    self._save(pages)                          # tarama yarıda kalırsa öğrenilen adresler kaybolmasın
                     if items is None:
                         self.incomplete = True
                         continue
-                    pages[key] = game
-                    self._save(pages)                          # tarama yarıda kalırsa öğrenilen adresler kaybolmasın
                     if game in done:
                         continue
                     done.add(game)
