@@ -1,0 +1,51 @@
+.lhead{padding-top:clamp(14px,3vw,40px);margin-bottom:clamp(16px,2vw,26px)}.lhead h1{font-size:clamp(31px,4.4vw,52px);letter-spacing:-.036em;line-height:1.06}.lhead p{margin:10px 0 0;color:var(--mute)}
+/* Oyun bul: arama ve sıralama üstte, süzgeçler yanda */
+.page{display:grid;grid-template-columns:236px minmax(0,1fr);gap:26px clamp(28px,4vw,56px);align-items:start}
+.filters{display:grid;gap:18px}.filters label{display:grid;gap:6px;font-size:var(--fs1);font-weight:600}.filters .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.checks{display:grid}.checks label{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500}.checks input{width:20px;height:20px;accent-color:var(--accent);flex:none}
+.found{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;min-height:44px;margin-bottom:16px}.found p{margin:0;font-weight:600}.sag{display:flex;gap:10px;margin-left:auto}.sag .field{width:210px}
+.active{display:flex;flex-wrap:wrap;gap:6px}.active button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:var(--ice);font-size:var(--fs1);font-weight:600}.active button:hover{background:var(--s3)}.active .clear{background:none;color:var(--accent-text);text-decoration:underline;text-underline-offset:4px;padding:0 6px}
+.more{text-align:center;margin-top:var(--sp6)}
+#closef{display:none}
+@media(min-width:901px){#openf{display:none}}
+@media(max-width:900px){
+  .page{grid-template-columns:minmax(0,1fr);gap:14px}
+  .filters{display:none;padding:20px;border-radius:20px;background:var(--ice)}.filters.open{display:grid}#closef{display:flex}
+}
+/* telefonda afiş yerine satır: bir ekrana daha çok oyun ve fiyat sığar */
+@media(max-width:560px){
+  .page .grid{grid-template-columns:minmax(0,1fr);gap:0}
+  .page .game{border-top:1px solid var(--line);padding-right:48px}.page .game:first-child{border-top:0}
+  .page .game a{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:14px;padding:12px 0;align-content:center}
+  .page .game .poster{grid-row:1/5;font-size:22px;border-radius:10px;align-self:center}.page .game .cut{left:0;right:0;bottom:0;height:24px;justify-content:center;border-radius:0;font-size:13px}
+  .page .game h3{margin:0;align-self:end;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25}.page .game .marks{margin-top:2px}
+  .page .game .fav{top:50%;right:0;margin-top:-22px;background:none;color:var(--mute)}.page .game .fav[aria-pressed=true]{color:var(--accent-text)}
+  .page .grid>.skel{aspect-ratio:auto!important;height:96px;margin:8px 0}
+}
+/* hazır kategoriler */
+/* Listem */
+.group{margin-top:clamp(28px,4vw,52px)}.group h2{font-size:clamp(23px,2.4vw,30px);margin-bottom:14px}
+.track{list-style:none;margin:0;padding:0}
+.track li{display:grid;grid-template-columns:150px minmax(0,1fr) auto auto;gap:4px 22px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}.track li:first-child{border-top:0}
+.track .cover{border-radius:12px;aspect-ratio:460/215;font-size:20px}.track h3{font-size:18px;font-weight:650}.track h3 a:hover{color:var(--accent-text)}
+.track p{margin:3px 0 0;color:var(--mute);font-size:var(--fs1)}.track .pr{text-align:right}.track .price{display:block;font-size:22px}.track small{color:var(--mute);font-size:var(--fs0)}.track .drop{color:var(--good);font-weight:650}
+.track .link{min-width:44px}
+.track.plain li{grid-template-columns:minmax(0,1fr) auto auto}
+@media(max-width:640px){
+  .track li{grid-template-columns:104px minmax(0,1fr);gap:2px 14px}.track .cover{grid-row:1/3;align-self:start}.track .pr{grid-column:2;text-align:left}.track .pr .price{display:inline;margin-right:8px;font-size:20px}.track .link{grid-column:2;justify-self:start}
+  .track.plain li{grid-template-columns:minmax(0,1fr) auto}.track.plain .link{grid-column:1}
+}
+[data-page=liste] main{min-height:120vh}
+
+/* kategori bandı */
+.bant{position:relative;isolation:isolate;display:flex;align-items:flex-end;justify-content:space-between;gap:20px 32px;min-height:clamp(230px,23vw,320px);margin:16px 0 20px;padding:clamp(20px,2.6vw,36px);border-radius:20px;overflow:hidden;background:#0b1c36;color:#fff}
+.lh-bg{position:absolute;inset:0;z-index:-1}.lh-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}.lh-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,15,34,.9),rgba(5,15,34,.5) 48%,rgba(5,15,34,.12)),linear-gradient(0deg,rgba(5,15,34,.82),rgba(5,15,34,0) 62%)}.lhead:not(.bant) .lh-bg{display:none}
+.bant h1{font-size:clamp(30px,4vw,50px);outline:0;overflow-wrap:anywhere}.bant p{max-width:46ch;color:#dbe7f7}
+.lh-g{display:grid;gap:8px;justify-items:start;padding:14px 18px;border-radius:14px;background:rgba(5,15,34,.78)}.lh-g b{max-width:260px}.lh-g s{color:#b9c8de}.lh-g:hover b{text-decoration:underline;text-underline-offset:4px}
+/* tür kutuları ve hazır listeler */
+.cats{grid-column:1/-1;display:grid;gap:16px;min-width:0}.turler{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.turler .cat{aspect-ratio:2/1;border-radius:14px}.turler .cat[hidden]{display:none}.turler .cat b{font-size:18px}.turler .cat span{padding:12px 14px}
+.turler .cat[aria-current]{box-shadow:0 0 0 3px var(--accent)}.chips{display:flex;flex-wrap:wrap;gap:8px}.cats .chip{background:var(--s1);color:var(--text)}.cats .chip:hover{background:var(--s3)}.cats .chip[aria-current]{background:var(--text);color:var(--bg);font-weight:600}
+.page .grid{gap:26px 18px}.page .game .cut{background:var(--accent);color:var(--on-accent)}
+@media(max-width:900px){.bant{flex-direction:column;align-items:flex-start;min-height:250px;justify-content:flex-end}.turler,.chips{position:relative;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--gut)*-1);padding:3px var(--gut)}.turler .cat{flex:0 0 156px}.cats .chip{flex:none;white-space:nowrap}.sag{margin-left:0;width:100%}.sag>*{flex:1;width:auto!important;min-height:48px}}
+@media(max-width:560px){.page .grid{gap:0}}
+[data-page=liste] #age:not(:empty){margin-bottom:20px}

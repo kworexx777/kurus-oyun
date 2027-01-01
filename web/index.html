@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kuruş Oyun – Oyunlarda en ucuz fiyatı bul</title>
+<meta name="description" content="PC oyunlarının fiyatlarını mağazalar arasında TL olarak karşılaştır.">
+<meta name="theme-color" content="#10294d">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'none'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kuruş Oyun">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Kuruş Oyun – Oyunlarda en ucuz fiyatı bul">
+<meta property="og:description" content="PC oyunlarının fiyatlarını mağazalar arasında TL olarak karşılaştır.">
+<meta property="og:image" content="logo.webp">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/webp" href="logo.webp">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="../data/vitrin.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="ds.css">
+<link rel="stylesheet" href="index.css">
+<link rel="stylesheet" href="magaza.css">
+<link rel="stylesheet" href="kis.css">
+<script src="ds.js" defer></script>
+<script src="kis.js" defer></script>
+<script src="index.js" defer></script>
+</head>
+<body data-page="ana">
+<main id="main">
+  <section class="stage" aria-label="Öne çıkan oyunlar">
+    <div class="show" id="show" aria-busy="true"><div class="shade"></div></div>
+    <div class="pick" id="pick"></div>
+  </section>
+  <section class="wrap intro">
+    <h1>Oyunu seç, en ucuz mağazayı gösterelim.</h1>
+    <p class="note"><span>Biz satıcı değiliz, sadece fiyat karşılaştırıyoruz.</span> <span id="when">Fiyatlar yükleniyor…</span></p>
+    <div id="age"></div>
+  </section>
+  <div id="home" aria-busy="true"><div class="wrap"><div class="skel sk-h"></div><div class="skel sk-b"></div></div></div>
+  <dialog class="roll" id="roll" aria-label="Sürpriz oyun"><div id="rollbox"></div><div class="actions"><button type="button" class="btn" id="again">Başka göster</button><button type="button" class="btn ghost" id="close">Kapat</button></div></dialog>
+</main>
+</body>
+</html>

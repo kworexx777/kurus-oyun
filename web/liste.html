@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keşfet – Kuruş Oyun</title>
+<meta name="description" content="Binlerce oyunu mağaza, fiyat ve indirime göre süz.">
+<meta name="theme-color" content="#10294d">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'none'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kuruş Oyun">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Keşfet – Kuruş Oyun">
+<meta property="og:description" content="Binlerce oyunu mağaza, fiyat ve indirime göre süz.">
+<meta property="og:image" content="logo.webp">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/webp" href="logo.webp">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="ds.css">
+<link rel="stylesheet" href="liste.css">
+<link rel="stylesheet" href="magaza.css">
+<link rel="stylesheet" href="kis.css">
+<script src="ds.js" defer></script>
+<script src="kis.js" defer></script>
+<script src="liste.js" defer></script>
+</head>
+<body data-page="liste">
+<main class="wrap" id="main">
+  <div class="lhead" id="lhead"><div class="lh-bg" id="lhbg" aria-hidden="true"></div><div class="lh-t"><h1 id="h">&nbsp;</h1><p id="sub" hidden></p></div><div id="lhg"></div></div>
+  <div id="age"></div>
+  <div class="page" id="browse" hidden>
+    <nav class="cats" id="cats" aria-label="Kategoriler"></nav>
+    <form class="filters" id="filters">
+      <input type="hidden" name="q"><input type="hidden" name="k"><input type="hidden" name="g">
+      <div class="duo"><label>En az TL<input class="field" name="min" type="number" min="0" inputmode="numeric"></label><label>En çok TL<input class="field" name="max" type="number" min="0" inputmode="numeric"></label></div>
+      <label>En az indirim<select class="field" name="d"><option value="">Fark etmez</option><option value="25">%25 ve üstü</option><option value="50">%50 ve üstü</option><option value="75">%75 ve üstü</option></select></label>
+      <label>Mağaza<select class="field" name="m"><option value="">Tümü</option></select></label>
+      <div class="checks"><label id="onlyBest"><input type="checkbox" name="ucuz" value="1"> Yalnızca bu mağaza en ucuzsa</label><label><input type="checkbox" name="tr" value="1"> Türkçe dil desteği</label><label><input type="checkbox" name="rekor" value="1"> Rekor düşük fiyat</label><label><input type="checkbox" name="cok" value="1"> Birden çok mağazada</label></div>
+      <button type="button" class="btn" id="closef">Sonuçları gör</button>
+    </form>
+    <div class="results"><div class="found"><p id="meta" role="status">Yükleniyor…</p><div class="active" id="active"></div>
+      <div class="sag"><button type="button" class="btn ghost" id="openf" aria-expanded="false" aria-controls="filters">Filtrele</button>
+      <select class="field" form="filters" name="s" aria-label="Sırala"><option value="">Öne çıkan</option><option value="cheap">En ucuz</option><option value="cut">En yüksek indirim</option><option value="az">A'dan Z'ye</option></select></div></div>
+    <div class="grid" id="grid"></div>
+    <p class="more"><button type="button" class="btn ghost" id="more" hidden></button></p></div>
+  </div>
+  <div id="mine" hidden></div>
+</main>
+</body>
+</html>

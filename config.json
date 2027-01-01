@@ -1,0 +1,32 @@
+{
+  "country": "TR",
+  "max_games": 150000,
+  "provider_limits": {
+    "steam": 120000,
+    "epic": 30000,
+    "gog": 30000,
+    "cheapshark": 40000,
+    "eneba": 60000
+  },
+  "steam_min_reviews": 10,
+  "steam_turkish": true,
+  "hide_adult": true,
+  "details_enabled": false,
+  "details_per_run": 200,
+  "details_per_run_quick": 60,
+  "details_time_budget_min": 2.5,
+  "steam_hot_games": 5000,
+  "steam_tail_chunk": 18000,
+  "steam_list_cache_hours": 168,
+  "allowed_types": [
+    "game"
+  ],
+  "fx_rate_field": "ForexSelling",
+  "usd_try_fallback": null,
+  "interval_scale": 0.6,
+  "refresh_hours": 2,
+  "full_every_hours": 24,
+  "stale_hours": 96,
+  "site_url": "",
+  "contact_email": ""
+}

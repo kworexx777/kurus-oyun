@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>E-Pin Fiyatları – Kuruş Oyun</title>
+<meta name="description" content="Valorant VP, Robux, PUBG UC, LoL RP ve hediye kartı fiyatlarını karşılaştır.">
+<meta name="theme-color" content="#10294d">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'none'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kuruş Oyun">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="E-Pin Fiyatları – Kuruş Oyun">
+<meta property="og:description" content="Valorant VP, Robux, PUBG UC, LoL RP ve hediye kartı fiyatlarını karşılaştır.">
+<meta property="og:image" content="logo.webp">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/webp" href="logo.webp">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="ds.css">
+<link rel="stylesheet" href="game.css">
+<link rel="stylesheet" href="epin.css">
+<link rel="stylesheet" href="magaza.css">
+<link rel="stylesheet" href="kis.css">
+<script src="ds.js" defer></script>
+<script src="kis.js" defer></script>
+<script src="epin-calc.js" defer></script>
+<script src="epin.js" defer></script>
+</head>
+<body data-page="epin">
+<main class="wrap" id="main">
+  <div id="banners"></div>
+  <div id="loading" aria-busy="true" aria-label="Yükleniyor"><div class="skel l1"></div><div class="skel l2"></div><div class="lrows"><i class="skel"></i><i class="skel"></i><i class="skel"></i></div></div>
+
+  <section id="home" hidden>
+    <div class="ehead"><div><h1>E-pin fiyatları, oyun oyun</h1>
+      <p class="mute"><span>Yalnızca Türkiye'de geçerli paketler.</span> <span id="stats"></span></p></div></div>
+    <div id="vitrin"></div>
+    <section id="dealsBox" class="blok"><div class="sec"><h2>Diğer mağazalardan belirgin ucuz</h2></div><div id="deals"></div></section>
+    <section class="blok" id="allBox"><div class="sec"><h2 id="allH">Bütün e-pinler</h2></div>
+      <div class="tabs2" id="cats" role="group" aria-label="Kategori"></div>
+      <div id="games"></div></section>
+    <section id="dropsBox" class="blok"><div class="sec"><h2>Fiyatı düşenler</h2></div><div id="drops"></div></section>
+    <section id="packsBox" class="blok"><div class="sec"><h2>En çok mağazada satılan paketler</h2></div><div id="packs"></div></section>
+    <section id="indexBox"><h2>Hangi mağaza daha ucuz?</h2><p class="mute">Aynı paketlerde, mağazaların ortancasına göre ortalama fark. Yalnızca fiyatı gösterir, mağazanın güvenilirliğini değil. En az 5 paketi karşılaştırılabilen mağazalar listelenir.</p>
+      <div class="ix" id="indexList"></div></section>
+  </section>
+
+  <section id="game" hidden>
+    <button class="link back" id="back" type="button">Tüm e-pinler</button>
+    <h1 id="ad"></h1>
+    <div class="top" id="top"></div>
+    <div class="cols"><div><section id="magazalar" class="shops"></section></div><aside class="yan"><div id="tanit" class="tanit"></div><div id="calc" class="calc" hidden></div></aside></div>
+    <section class="packsec"><div class="sec"><h2>Bütün paketler</h2><div class="tabs" id="sorts" role="group" aria-label="Paketleri sırala"></div></div><div id="list"></div></section>
+  </section>
+
+  <div id="empty" hidden></div>
+  <p class="foot">Biz satıcı değiliz, sadece fiyat karşılaştırıyoruz. Almadan önce hesabının Türkiye bölgesinde olduğunu ve paketi mağaza sayfasında doğrula. 24 saatten eski ya da tükenmiş fiyat en ucuz seçilmez, emin olmadığımız teklif hiç gösterilmez. Oyun adları ve görselleri yayıncılarına aittir.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+ "apex": {
+  "img": "apex.jpg",
+  "hero": "apex_hero.jpg"
+ },
+ "black_desert": {
+  "img": "black_desert.jpg",
+  "hero": "black_desert_hero.jpg"
+ },
+ "delta_force": {
+  "img": "delta_force.jpg",
+  "hero": "delta_force_hero.jpg"
+ },
+ "pubg_pc": {
+  "img": "pubg_pc.jpg",
+  "hero": "pubg_pc_hero.jpg"
+ }
+}

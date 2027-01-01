@@ -1,0 +1,14 @@
+# Veriler depoya girmez: veritabanı "veri" adlı sürümde saklanır (bulut/veri.py), site dosyaları her taramada yeniden üretilir
+data/
+katalog/
+dist/
+logs/
+.env
+.claudeignore
+__pycache__/
+*.pyc
+*.lock
+*.db
+*.tar.gz
+/py
+/python

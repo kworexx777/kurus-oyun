@@ -1,0 +1,8 @@
+{
+  "api_key": "YOUR_ITAD_API_KEY",
+  "country": "TR",
+  "interval_scale": 0.6,
+  "db_path": "data/oyunfiyat.db",
+  "json_export_path": "data/prices.json",
+  "fx_cache_path": "data/fx_cache.json"
+}

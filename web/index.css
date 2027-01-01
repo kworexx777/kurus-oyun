@@ -1,0 +1,53 @@
+/* Ana sayfa: tek büyük oyun, tanıtım, indirimler, e-pin, dört listelik raf */
+.note{margin:12px 0 0;color:var(--mute);font-size:var(--fs1);min-height:3em}
+
+.show{position:relative;isolation:isolate;overflow:hidden;height:clamp(360px,46vw,500px);border-radius:28px;background:#0b1c36;color:#fff;display:flex;align-items:flex-end}
+.show>img,.show>.cover{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:62% 20%}
+.show>img{animation:in .15s ease-out}@keyframes in{from{opacity:0}}
+.show .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(5,15,34,.95),rgba(5,15,34,.74) 36%,rgba(5,15,34,.12) 72%)}
+.show .in{width:100%;padding:clamp(18px,3vw,40px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 32px;align-items:end}
+.show h2{font-size:clamp(26px,4.2vw,50px);line-height:1.05}.show p{margin:6px 0 0;color:#dbe7f7}
+.show .amt{text-align:right}.show .price{display:block;font-size:clamp(34px,3.8vw,48px);line-height:1.05}
+.show .btn{justify-self:start;background:#fff;border-color:#fff;color:#0b1c36}.show .btn:hover{background:var(--ice);background:#dcebfc}
+.show :focus-visible{outline-color:#fff}
+.pick{display:flex;gap:4px;overflow-x:auto;padding:12px 0 0;min-height:56px;scrollbar-width:none;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut)}.pick::-webkit-scrollbar{display:none}
+.pick .chip{white-space:nowrap;flex:none}
+
+.sk-h{height:42px;width:min(420px,70%);margin:var(--sp7) 0 28px}.sk-b{height:420px}
+.deal{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,64px);align-items:start}
+.lead{display:block;border-radius:22px;outline-offset:6px}.lead .cover{border-radius:22px;aspect-ratio:460/215;font-size:44px}.lead h3{font-size:clamp(22px,2.3vw,30px);letter-spacing:-.02em;margin-top:20px;font-weight:650}.lead .price{display:block;font-size:clamp(34px,3.6vw,46px);line-height:1.1;margin-top:6px}.lead p{margin:4px 0 0;color:var(--mute)}
+
+.epin{margin-top:var(--sp7);background:var(--ice);border-radius:28px;padding:clamp(26px,4vw,52px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,5vw,64px);align-items:start;min-height:392px}
+.epin h2{font-size:var(--fs5);line-height:1.08}.epin p{color:var(--mute);margin:12px 0 0}
+.epin .btn{margin:18px 16px 0}
+.moreline{margin:20px 0 0;display:flex;flex-wrap:wrap;gap:4px 28px}
+.moreline a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent-text);font-weight:600}.moreline a:hover{text-decoration:underline;text-underline-offset:4px}
+.roll{width:min(340px,calc(100% - 32px));padding:20px}.roll .actions{display:flex;gap:8px;margin-top:18px}.roll .btn{flex:1;padding:0 12px}
+@media(max-width:760px){
+  .note{font-size:14px;margin-top:10px}
+  .show{border-radius:22px}.show .in{grid-template-columns:minmax(0,1fr);gap:10px}.show .amt{text-align:left}.show .amt p{margin-top:2px}.show .btn{justify-self:stretch}
+  .deal,.epin{grid-template-columns:minmax(0,1fr)}.epin{border-radius:22px}.packs a{padding:12px 0}.packs a:hover{background:none}.epin .btn{margin:14px 0 0;width:100%}.epin>div{min-width:0}
+  .seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-26px;padding-inline:26px}.seg .chip{flex:none;white-space:nowrap}
+}
+
+/* büyük görsel: üst menünün hemen altından başlar, ilk ekranı doldurur. Hareket etmez, üstü karartılmaz; yalnız yazının durduğu alt kısım koyulaşır */
+.stage .show{border-radius:0;height:clamp(440px,calc(100svh - var(--hdr) - 84px),900px)}
+.stage .in,.stage .pick{padding-inline:max(var(--gut),calc((100% - 1240px)/2 + var(--gut)));margin-inline:0}
+.stage .show>img{animation:none}.stage .shade{background:linear-gradient(0deg,rgba(5,15,34,.94),rgba(5,15,34,.7) 22%,rgba(5,15,34,0) 56%)}
+.show[aria-busy]{background:var(--s2)}
+.intro{padding-block:clamp(26px,3.4vw,46px) 0}.intro h1{font-size:clamp(25px,3vw,38px);line-height:1.12;letter-spacing:-.028em}
+@media(max-width:760px){.stage .show{height:clamp(420px,calc(100svh - var(--hdr) - var(--tab) - 62px),720px)}}
+.ico{display:flex;align-items:center;gap:.45em}.ico .ic{width:.92em;height:.92em;color:var(--accent-text);stroke-width:1.8}
+#age .banner{width:fit-content;max-width:100%;margin-top:0;padding:8px 14px;font-size:var(--fs0)}
+
+/* e-pin paketleri kutu değil, açık bir fiyat tablosu: indirim listesiyle aynı görünmesin */
+#home .epin .packs{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;background:none;box-shadow:none;border-radius:0;padding:0}
+#home .epin .packs li{border-top:1px solid var(--line2)}#home .epin .packs a{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:16px 0 20px;border:0}#home .epin .packs a:hover{background:none}#home .epin .packs a:hover b{color:var(--accent-text)}
+#home .epin .packs .price{font-size:30px;line-height:1.15;order:-1}#home .epin .btn{margin-left:0}
+@media(max-width:760px){#home .epin .packs{gap:0 20px}#home .epin .packs .price{font-size:24px}}
+/* sonradan dolan e-pin bölümünün yeri baştan ayrılır, altındakiler zıplamaz */
+#home .epin{min-height:411px}@media(max-width:760px){#home .epin{min-height:594px}}
+
+/* ---- uzun mağaza akışı ---- */
+#home{background:linear-gradient(transparent,var(--sky) 7%,var(--sl) 22%,var(--lilac) 38%,var(--lp) 52%,var(--pink) 64%,var(--lp) 76%,var(--lilac) 88%,var(--ice))}
+#home>section.wrap:nth-of-type(n){background:none}#home>section.wrap{--sp7:clamp(28px,3vw,44px)}#home .sec{margin-bottom:20px}#home h2{font-size:clamp(23px,2.3vw,31px)}

@@ -1,0 +1,73 @@
+# Bilgisayar kapalıyken de çalışır: 2 saatte bir bütün mağazaları tarar, e-pin fiyatlarını yeniler ve siteyi GitHub Pages'te yayınlar.
+# Veritabanı depoya yazılmaz (GitHub sınırı 100 MB); "veri" adlı sürümde sıkıştırılmış dosya olarak durur, son 3 kopya saklanır.
+name: fiyat-guncelle
+
+on:
+  schedule:
+    - cron: "23 */2 * * *"       # GitHub yoğunken birkaç dakika gecikebilir
+  workflow_dispatch:
+
+concurrency:                     # bir tarama bitmeden yenisi başlamaz
+  group: fiyat-guncelle
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  tara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    environment:
+      name: github-pages
+      url: ${{ steps.yayin.outputs.page_url }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: site
+        uses: actions/configure-pages@v5
+
+      - name: Son veriyi indir
+        run: |
+          if ! gh release view veri >/dev/null 2>&1; then       # ilk çalışma: veriyi "ilk-veri" dalından al
+            gh release create veri --title "Veri" --notes "Fiyat veritabanı. Tarama burayı kendisi günceller, silmeyin." --latest=false
+          fi
+          ad=$(gh release view veri --json assets --jq '[.assets[].name | select(startswith("veri-"))] | sort | last // ""')
+          if [ -n "$ad" ]; then
+            gh release download veri --pattern "$ad" --output veri.tar.gz
+          else
+            git fetch --depth 1 origin ilk-veri
+            git show FETCH_HEAD:veri.tar.gz > veri.tar.gz
+          fi
+          python bulut/veri.py ac veri.tar.gz
+          rm veri.tar.gz
+
+      - name: Oyun fiyatları
+        run: python main.py scrape --bulut
+
+      - name: E-pin fiyatları
+        continue-on-error: true
+        timeout-minutes: 15
+        run: python main.py epin
+
+      - name: Veriyi denetle ve sakla
+        run: |
+          ad="veri-$(date -u +%Y%m%d-%H%M%S).tar.gz"
+          python bulut/veri.py paketle "$ad"
+          gh release upload veri "$ad"
+          gh release view veri --json assets --jq '[.assets[].name | select(startswith("veri-"))] | sort | .[:-3][]' |
+            while read -r eski; do gh release delete-asset veri "$eski" --yes; done
+
+      - name: Siteyi hazırla
+        run: python main.py build --out dist --url "${{ steps.site.outputs.base_url }}"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: yayin
+        uses: actions/deploy-pages@v4

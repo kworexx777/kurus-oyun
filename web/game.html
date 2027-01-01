@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oyun – Kuruş Oyun</title>
+<meta name="description" content="Oyun fiyatlarını mağazalar arasında karşılaştır.">
+<meta name="theme-color" content="#10294d">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'none'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kuruş Oyun">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Oyun – Kuruş Oyun">
+<meta property="og:description" content="Oyun fiyatlarını mağazalar arasında karşılaştır.">
+<meta property="og:image" content="logo.webp">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/webp" href="logo.webp">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="ds.css">
+<link rel="stylesheet" href="game.css">
+<link rel="stylesheet" href="kis.css">
+<script src="ds.js" defer></script>
+<script src="kis.js" defer></script>
+<script src="game.js" defer></script>
+</head>
+<body data-page="oyun">
+<main id="main">
+  <div id="game" aria-busy="true"><div class="wrap top"><div class="skel art"></div><div class="skel buy"></div></div></div>
+  <dialog class="shot" id="lb" aria-label="Ekran görüntüsü"><img id="lbimg" alt=""><div class="lbar"><button type="button" class="iconbtn" id="lbprev" aria-label="Önceki görüntü"></button><span id="lbn" role="status"></span><button type="button" class="iconbtn" id="lbnext" aria-label="Sonraki görüntü"></button><button type="button" class="btn ghost" id="lbx">Kapat</button></div></dialog>
+</main>
+</body>
+</html>
