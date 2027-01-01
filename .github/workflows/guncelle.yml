@@ -1,4 +1,5 @@
-# Bilgisayar kapalıyken de çalışır: 2 saatte bir bütün mağazaları tarar, e-pin fiyatlarını yeniler ve siteyi GitHub Pages'te yayınlar.
+# Bilgisayar kapalıyken de çalışır: 2 saatte bir bütün mağazaları tarar ve e-pin fiyatlarını yeniler.
+# Site yalnızca depo ayarlarında YAYIN = acik değişkeni varsa (Settings > Secrets and variables > Actions > Variables) yayınlanır.
 # Veritabanı depoya yazılmaz (GitHub sınırı 100 MB); "veri" adlı sürümde sıkıştırılmış dosya olarak durur, son 3 kopya saklanır.
 name: fiyat-guncelle
 
@@ -37,6 +38,7 @@ jobs:
         with:
           python-version: "3.12"
       - id: site
+        if: vars.YAYIN == 'acik'
         uses: actions/configure-pages@v5
 
       - name: Son veriyi indir
@@ -71,9 +73,12 @@ jobs:
             while read -r eski; do gh release delete-asset veri "$eski" --yes; done
 
       - name: Siteyi hazırla
+        if: vars.YAYIN == 'acik'
         run: python main.py build --out dist --url "${{ steps.site.outputs.base_url }}"
       - uses: actions/upload-pages-artifact@v3
+        if: vars.YAYIN == 'acik'
         with:
           path: dist
       - id: yayin
+        if: vars.YAYIN == 'acik'
         uses: actions/deploy-pages@v4
