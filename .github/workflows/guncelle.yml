@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: "23 */2 * * *"       # GitHub yoğunken birkaç dakika gecikebilir
   workflow_dispatch:
+    inputs:
+      ilk_veri:
+        description: "Bilgisayardan gönderilen veriden başla (ilk-veri dalı)"
+        type: boolean
+        default: false
 
 concurrency:                     # bir tarama bitmeden yenisi başlamaz
   group: fiyat-guncelle
@@ -25,6 +30,7 @@ jobs:
       url: ${{ steps.yayin.outputs.page_url }}
     env:
       GH_TOKEN: ${{ github.token }}
+      ILK_VERI: ${{ inputs.ilk_veri }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -39,7 +45,7 @@ jobs:
             gh release create veri --title "Veri" --notes "Fiyat veritabanı. Tarama burayı kendisi günceller, silmeyin." --latest=false
           fi
           ad=$(gh release view veri --json assets --jq '[.assets[].name | select(startswith("veri-"))] | sort | last // ""')
-          if [ -n "$ad" ]; then
+          if [ -n "$ad" ] && [ "$ILK_VERI" != "true" ]; then
             gh release download veri --pattern "$ad" --output veri.tar.gz
           else
             git fetch --depth 1 origin ilk-veri
